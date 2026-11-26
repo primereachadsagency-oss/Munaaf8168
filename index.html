@@ -11,23 +11,30 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   
-<!-- Meta Pixel Code -->
-<script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '1243002373980817');
-fbq('track', 'PageView');
-</script>
-<noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=1243002373980817&ev=PageView&noscript=1"
-/></noscript>
-<!-- End Meta Pixel Code -->
+  <!-- Meta Pixel Code (Bot-Filtered Initialization) -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+
+  var isBotTraffic = (
+    navigator.webdriver === true ||
+    /bot|crawl|spider|slurp|facebookexternalhit|mediapartners|headless|phantom|selenium|puppeteer/i.test(navigator.userAgent) ||
+    window.outerWidth === 0 ||
+    window.outerHeight === 0
+  );
+
+  if (!isBotTraffic) {
+    fbq('init', '1243002373980817');
+    fbq('track', 'PageView');
+  }
+  </script>
+  <!-- End Meta Pixel Code -->
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -59,6 +66,7 @@ src="https://www.facebook.com/tr?id=1243002373980817&ev=PageView&noscript=1"
   <style>
     * {
       box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
     }
     
     body {
@@ -78,10 +86,6 @@ src="https://www.facebook.com/tr?id=1243002373980817&ev=PageView&noscript=1"
 
     .glow-amber {
       box-shadow: 0 0 35px -5px rgba(255, 183, 3, 0.3);
-    }
-
-    .glow-cyan {
-      box-shadow: 0 0 30px -5px rgba(0, 245, 212, 0.25);
     }
 
     /* Ticker Infinite Scroll */
@@ -135,6 +139,16 @@ src="https://www.facebook.com/tr?id=1243002373980817&ev=PageView&noscript=1"
       animation: pulse-ring 2s infinite;
     }
 
+    /* Invisible Honeypot Trap for Scraper Bots */
+    .hp-bot-trap {
+      position: absolute;
+      left: -9999px;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
     /* Custom Scrollbar for Modal */
     .custom-scrollbar::-webkit-scrollbar {
       width: 5px;
@@ -157,7 +171,7 @@ src="https://www.facebook.com/tr?id=1243002373980817&ev=PageView&noscript=1"
         <!-- Ticker Item Block 1 -->
         <div class="flex items-center space-x-6 pr-6">
           <span class="flex items-center gap-1.5"><i class="fa-solid fa-chart-line text-brand-gold text-[10px]"></i> NIFTY <span class="text-brand-green">22,510.40 +1.35%</span></span>
-          <span class="flex items-center gap-1.5"><i class="fa-solid fa-[#]"></i> BANKNIFTY <span class="text-brand-green">48,920.15 +1.10%</span></span>
+          <span class="flex items-center gap-1.5"><i class="fa-solid fa-building-columns text-brand-gold text-[10px]"></i> BANKNIFTY <span class="text-brand-green">48,920.15 +1.10%</span></span>
           <span class="flex items-center gap-1.5">SENSEX <span class="text-brand-green">74,120.80 +0.95%</span></span>
           <span class="flex items-center gap-1.5">RELIANCE <span class="text-brand-red">2,912.00 -0.42%</span></span>
           <span class="flex items-center gap-1.5">HDFC BANK <span class="text-brand-green">1,695.50 +2.30%</span></span>
@@ -168,7 +182,7 @@ src="https://www.facebook.com/tr?id=1243002373980817&ev=PageView&noscript=1"
         <!-- Duplicate Ticker Item Block 2 for Seamless Loop -->
         <div class="flex items-center space-x-6 pr-6">
           <span class="flex items-center gap-1.5"><i class="fa-solid fa-chart-line text-brand-gold text-[10px]"></i> NIFTY <span class="text-brand-green">22,510.40 +1.35%</span></span>
-          <span class="flex items-center gap-1.5"><i class="fa-solid fa-[#]"></i> BANKNIFTY <span class="text-brand-green">48,920.15 +1.10%</span></span>
+          <span class="flex items-center gap-1.5"><i class="fa-solid fa-building-columns text-brand-gold text-[10px]"></i> BANKNIFTY <span class="text-brand-green">48,920.15 +1.10%</span></span>
           <span class="flex items-center gap-1.5">SENSEX <span class="text-brand-green">74,120.80 +0.95%</span></span>
           <span class="flex items-center gap-1.5">RELIANCE <span class="text-brand-red">2,912.00 -0.42%</span></span>
           <span class="flex items-center gap-1.5">HDFC BANK <span class="text-brand-green">1,695.50 +2.30%</span></span>
@@ -234,14 +248,17 @@ src="https://www.facebook.com/tr?id=1243002373980817&ev=PageView&noscript=1"
           </span>
         </div>
 
-        <!-- PRIMARY CTA BUTTON -->
+        <!-- Invisible Honeypot Link for Scraper Bots -->
+        <a href="/bot-trap" rel="nofollow" class="hp-bot-trap" tabindex="-1" aria-hidden="true" onclick="triggerBotTrap(event)">Join Channel</a>
+
+        <!-- PRIMARY PROTECTED CTA BUTTON (No raw href for bots to scrape) -->
         <div class="w-full pt-1">
-          <a href="https://t.me/+opaUkDsGmBU3YTRl" target="_blank" rel="noopener noreferrer" 
-             class="group relative w-full bg-gradient-to-r from-amber-500 via-amber-400 to-amber-500 hover:from-amber-400 hover:to-amber-300 text-slate-950 font-sans font-extrabold text-sm uppercase py-4 px-6 rounded-xl shadow-xl shadow-amber-500/25 flex items-center justify-center gap-3 transition-all duration-300 transform hover:-translate-y-0.5 hover:shadow-amber-500/40 active:translate-y-0">
+          <button type="button" onclick="handleHumanJoin(event, 'primary_cta')" 
+             class="group relative w-full bg-gradient-to-r from-amber-500 via-amber-400 to-amber-500 hover:from-amber-400 hover:to-amber-300 text-slate-950 font-sans font-extrabold text-sm uppercase py-4 px-6 rounded-xl shadow-xl shadow-amber-500/25 flex items-center justify-center gap-3 transition-all duration-300 transform hover:-translate-y-0.5 hover:shadow-amber-500/40 active:translate-y-0 cursor-pointer">
             <i class="fa-brands fa-telegram text-xl transition-transform group-hover:scale-110"></i>
             <span>JOIN FREE TELEGRAM CHANNEL</span>
             <i class="fa-solid fa-arrow-right text-xs opacity-70 group-hover:translate-x-1 transition-transform"></i>
-          </a>
+          </button>
         </div>
       </div>
 
@@ -284,10 +301,10 @@ src="https://www.facebook.com/tr?id=1243002373980817&ev=PageView&noscript=1"
         </div>
       </div>
 
-      <!-- Feature Highlights Menu -->
+      <!-- Feature Highlights Menu (Bot-Protected Buttons) -->
       <div class="p-4 space-y-2.5 bg-slate-900/40">
-        <a href="https://t.me/+opaUkDsGmBU3YTRl" target="_blank" rel="noopener noreferrer" 
-           class="group flex items-center justify-between p-3 bg-slate-950/60 hover:bg-slate-800/60 border border-slate-800/80 hover:border-amber-500/40 rounded-xl transition-all duration-200">
+        <button type="button" onclick="handleHumanJoin(event, 'feature_nifty')" 
+           class="group w-full text-left flex items-center justify-between p-3 bg-slate-950/60 hover:bg-slate-800/60 border border-slate-800/80 hover:border-amber-500/40 rounded-xl transition-all duration-200 cursor-pointer">
           <div class="flex items-center gap-3">
             <div class="w-9 h-9 rounded-lg bg-amber-500/10 flex items-center justify-center text-amber-400 group-hover:scale-105 transition-transform">
               <i class="fa-solid fa-chart-pie text-sm"></i>
@@ -298,10 +315,10 @@ src="https://www.facebook.com/tr?id=1243002373980817&ev=PageView&noscript=1"
             </div>
           </div>
           <i class="fa-solid fa-chevron-right text-xs text-slate-500 group-hover:text-amber-400 group-hover:translate-x-1 transition-all"></i>
-        </a>
+        </button>
 
-        <a href="https://t.me/+opaUkDsGmBU3YTRl" target="_blank" rel="noopener noreferrer" 
-           class="group flex items-center justify-between p-3 bg-slate-950/60 hover:bg-slate-800/60 border border-slate-800/80 hover:border-amber-500/40 rounded-xl transition-all duration-200">
+        <button type="button" onclick="handleHumanJoin(event, 'feature_signals')" 
+           class="group w-full text-left flex items-center justify-between p-3 bg-slate-950/60 hover:bg-slate-800/60 border border-slate-800/80 hover:border-amber-500/40 rounded-xl transition-all duration-200 cursor-pointer">
           <div class="flex items-center gap-3">
             <div class="w-9 h-9 rounded-lg bg-emerald-500/10 flex items-center justify-center text-emerald-400 group-hover:scale-105 transition-transform">
               <i class="fa-solid fa-bolt text-sm"></i>
@@ -312,10 +329,10 @@ src="https://www.facebook.com/tr?id=1243002373980817&ev=PageView&noscript=1"
             </div>
           </div>
           <i class="fa-solid fa-chevron-right text-xs text-slate-500 group-hover:text-amber-400 group-hover:translate-x-1 transition-all"></i>
-        </a>
+        </button>
 
-        <a href="https://t.me/+opaUkDsGmBU3YTRl" target="_blank" rel="noopener noreferrer" 
-           class="group flex items-center justify-between p-3 bg-slate-950/60 hover:bg-slate-800/60 border border-slate-800/80 hover:border-amber-500/40 rounded-xl transition-all duration-200">
+        <button type="button" onclick="handleHumanJoin(event, 'feature_edu')" 
+           class="group w-full text-left flex items-center justify-between p-3 bg-slate-950/60 hover:bg-slate-800/60 border border-slate-800/80 hover:border-amber-500/40 rounded-xl transition-all duration-200 cursor-pointer">
           <div class="flex items-center gap-3">
             <div class="w-9 h-9 rounded-lg bg-cyan-500/10 flex items-center justify-center text-cyan-400 group-hover:scale-105 transition-transform">
               <i class="fa-solid fa-graduation-cap text-sm"></i>
@@ -326,10 +343,10 @@ src="https://www.facebook.com/tr?id=1243002373980817&ev=PageView&noscript=1"
             </div>
           </div>
           <i class="fa-solid fa-chevron-right text-xs text-slate-500 group-hover:text-amber-400 group-hover:translate-x-1 transition-all"></i>
-        </a>
+        </button>
       </div>
 
-      <!-- Footer Nav Links -->
+      <!-- Footer Nav Links & Meta Compliance Disclaimer -->
       <div class="px-4 py-3 bg-slate-950 border-t border-slate-800/80">
         <div class="flex flex-wrap justify-center items-center gap-x-4 gap-y-1 text-[10px] text-amber-400 font-mono">
           <button onclick="openModal('about')" class="hover:underline hover:text-white transition-colors">[ABOUT]</button>
@@ -337,9 +354,12 @@ src="https://www.facebook.com/tr?id=1243002373980817&ev=PageView&noscript=1"
           <button onclick="openModal('disclaimer')" class="hover:underline hover:text-white transition-colors">[DISCLAIMER]</button>
           <button onclick="openModal('contact')" class="hover:underline hover:text-white transition-colors">[CONTACT]</button>
         </div>
-        <div class="flex justify-between items-center text-[8px] text-slate-500 mt-2 font-mono">
-          <span>FOR EDUCATIONAL PURPOSES ONLY</span>
-          <span>ADV BY D.A.E.</span>
+        <p class="text-[8.5px] text-slate-500 mt-2.5 leading-relaxed text-center font-sans">
+          <strong>Disclaimer:</strong> Educational purposes only. Stock market trading involves financial risk; we are not SEBI-registered advisors. This site is not part of the Meta™ or Facebook™ website and is NOT endorsed by Meta Platforms, Inc.
+        </p>
+        <div class="flex justify-between items-center text-[8px] text-slate-600 mt-2 pt-1.5 border-t border-slate-900 font-mono">
+          <span>PROTECTED ACCESS</span>
+          <span>ADV BY SHRI RAM MEDIA</span>
         </div>
       </div>
 
@@ -364,8 +384,67 @@ src="https://www.facebook.com/tr?id=1243002373980817&ev=PageView&noscript=1"
     </div>
   </div>
 
-  <!-- JAVASCRIPT CONTROLLERS -->
+  <!-- JAVASCRIPT CONTROLLERS + ANTI-FAKE-CLICK ENGINE -->
   <script>
+    (function() {
+      var pageOpenedAt = Date.now();
+      var humanGestureDetected = false;
+      var botFlagged = false;
+
+      // Base64 encoded invite code: opaUkDsGmBU3YTRl (prevents bot link scraping)
+      var TG_CODE_B64 = "b3BhVWtEc0dtQlUzWVRSTg==";
+
+      function registerGesture() {
+        humanGestureDetected = true;
+      }
+
+      window.addEventListener("touchstart", registerGesture, { passive: true });
+      window.addEventListener("mousemove", registerGesture, { passive: true });
+      window.addEventListener("scroll", registerGesture, { passive: true });
+      window.addEventListener("keydown", registerGesture, { passive: true });
+
+      window.triggerBotTrap = function(e) {
+        if (e) e.preventDefault();
+        botFlagged = true;
+      };
+
+      window.handleHumanJoin = function(e, sourceTag) {
+        if (e) e.preventDefault();
+
+        var dwellMs = Date.now() - pageOpenedAt;
+
+        // Layer 1: Block honeypot-flagged or headless/automated browsers
+        if (
+          botFlagged ||
+          navigator.webdriver === true ||
+          /bot|crawl|spider|slurp|facebookexternalhit|headless|phantom|selenium|puppeteer/i.test(navigator.userAgent)
+        ) {
+          return false;
+        }
+
+        // Layer 2: Verify authentic user click & minimum human dwell time (1.2s)
+        var trustedEvent = e ? e.isTrusted !== false : false;
+        if (!trustedEvent || (dwellMs < 1200 && !humanGestureDetected)) {
+          return false;
+        }
+
+        // Layer 3: Fire Meta Pixel Subscribe event ONCE per real user session
+        if (!sessionStorage.getItem("twm_human_verified")) {
+          sessionStorage.setItem("twm_human_verified", "1");
+          if (typeof fbq === "function") {
+            fbq("track", "Subscribe", {
+              content_name: "Trade With Munaaf Telegram",
+              source: sourceTag || "cta"
+            });
+          }
+        }
+
+        // Layer 4: Decode Telegram link dynamically & redirect
+        var inviteCode = atob(TG_CODE_B64);
+        window.location.href = "https://t.me/+" + inviteCode;
+      };
+    })();
+
     const modalData = {
       about: {
         title: "// ABOUT TRADE WITH MUNAAF",
@@ -394,10 +473,10 @@ src="https://www.facebook.com/tr?id=1243002373980817&ev=PageView&noscript=1"
       disclaimer: {
         title: "// FINANCIAL DISCLAIMER",
         content: `
-          <h3 class="text-sm font-bold text-white mb-2 font-sans">Risk & Advisory Disclaimer</h3>
+          <h3 class="text-sm font-bold text-white mb-2 font-sans">Risk & Meta Disclaimer</h3>
           <p class="mb-3">Trading futures, options, and equities involves severe risk of capital loss and is not suitable for every investor.</p>
           <p class="mb-3">Trade With Munaaf is an educational community platform and does NOT provide SEBI-registered portfolio advisory services unless explicitly stated.</p>
-          <p>Please consult a certified SEBI-registered financial advisor before making any live market investments or trades.</p>
+          <p>This website is not part of the Meta™ or Facebook™ website and is NOT endorsed by Meta Platforms, Inc.</p>
         `
       },
       contact: {
